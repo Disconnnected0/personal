@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            /* Soft, modern gradient background */
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .schedule-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: #2c3e50;
+            letter-spacing: -0.5px;
+        }
+
+        .day-group {
+            margin-bottom: 30px;
+        }
+
+        .day-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #556ee6;
+            border-bottom: 2px solid #edf2f9;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .class-card {
+            display: grid;
+            grid-template-columns: 140px 1fr 80px 100px;
+            gap: 15px;
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #edf2f9;
+            transition: transform 0.2s, box-shadow 0.2s;
+            align-items: center;
+        }
+
+        .class-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .time {
+            font-weight: 500;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .subject-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .code {
+            font-weight: 600;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+
+        .subject-name {
+            font-size: 13px;
+            color: #8392a5;
+            margin-top: 4px;
+        }
+
+        .lab-tag {
+            display: inline-block;
+            background: #ffe2e5;
+            color: #f64e60;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        .units {
+            font-size: 14px;
+            font-weight: 500;
+            color: #6c757d;
+            text-align: center;
+        }
+
+        .room {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: right;
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .total-units {
+            text-align: right;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #edf2f9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .class-card {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                position: relative;
+            }
+            .time { font-size: 13px; }
+            .room { 
+                position: absolute; 
+                top: 15px; 
+                right: 20px; 
+            }
+            .units {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="schedule-container">
+    <h1>SBECE1D Class Schedule</h1>
+
+    <!-- Tuesday -->
+    <div class="day-group">
+        <div class="day-title">Tuesday</div>
+        <div class="class-card">
+            <div class="time">10:30 AM - 1:30 PM</div>
+            <div class="subject-info">
+                <div class="code">GEE 1</div>
+                <div class="subject-name">Gender and Society</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">IL303a</div>
+        </div>
+        <div class="class-card">
+            <div class="time">2:00 PM - 5:00 PM</div>
+            <div class="subject-info">
+                <div class="code">SOCSCI 1</div>
+                <div class="subject-name">Understanding the Self</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">IL303a</div>
+        </div>
+        <div class="class-card">
+            <div class="time">5:30 PM - 8:30 PM</div>
+            <div class="subject-info">
+                <div class="code">MATH 1</div>
+                <div class="subject-name">Mathematics in the Modern World</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">IL303a</div>
+        </div>
+    </div>
+
+    <!-- Thursday -->
+    <div class="day-group">
+        <div class="day-title">Thursday</div>
+        <div class="class-card">
+            <div class="time">7:00 AM - 10:00 AM</div>
+            <div class="subject-info">
+                <div class="code">NSTP 1</div>
+                <div class="subject-name">National Service Training Program 1</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">SB OG</div>
+        </div>
+        <div class="class-card">
+            <div class="time">10:30 AM - 12:30 PM</div>
+            <div class="subject-info">
+                <div class="code">PATHFIT 1</div>
+                <div class="subject-name">Physical Activities Towards Health and Fitness 1</div>
+            </div>
+            <div class="units">2 Units</div>
+            <div class="room">SB OG</div>
+        </div>
+        <div class="class-card">
+            <div class="time">2:00 PM - 5:00 PM</div>
+            <div class="subject-info">
+                <div class="code">ECHEM113L 1</div>
+                <div class="subject-name">Chemistry for Engineers</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">IL302a</div>
+        </div>
+        <div class="class-card">
+            <div class="time">5:00 PM - 8:00 PM</div>
+            <div class="subject-info">
+                <div class="code">ECHEM113L 1</div>
+                <div class="subject-name">Chemistry for Engineers <span class="lab-tag">LAB</span></div>
+            </div>
+            <div class="units">1 Unit</div>
+            <div class="room">IK103a</div>
+        </div>
+    </div>
+
+    <!-- Friday -->
+    <div class="day-group">
+        <div class="day-title">Friday</div>
+        <div class="class-card">
+            <div class="time">7:00 AM - 10:00 AM</div>
+            <div class="subject-info">
+                <div class="code">ECE113</div>
+                <div class="subject-name">Principles of Electronics Engineering</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">IL301a</div>
+        </div>
+        <div class="class-card">
+            <div class="time">10:30 AM - 1:30 PM</div>
+            <div class="subject-info">
+                <div class="code">EMATH113B</div>
+                <div class="subject-name">Calculus 1</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">IL301a</div>
+        </div>
+        <div class="class-card">
+            <div class="time">2:00 PM - 5:00 PM</div>
+            <div class="subject-info">
+                <div class="code">EMATH113A</div>
+                <div class="subject-name">Engineering Data Analysis</div>
+            </div>
+            <div class="units">3 Units</div>
+            <div class="room">IL301a</div>
+        </div>
+    </div>
+
+    <div class="total-units">
+        Total Units: 27
+    </div>
+</div>
+
+</body>
+</html>
