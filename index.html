@@ -67,7 +67,6 @@
             box-sizing: border-box;
             position: relative;
             transition: background 0.4s ease, color 0.4s ease;
-            overflow-x: hidden;
         }
 
         /* Floating Controls Container */
@@ -122,9 +121,6 @@
             border: 1px solid var(--island-border);
             backdrop-filter: blur(10px);
             transition: background 0.3s ease, border 0.3s ease;
-            width: 100%;
-            box-sizing: border-box;
-            /* Removed overflow: hidden to prevent edge clipping */
         }
 
         .panel-title {
@@ -168,15 +164,13 @@
             transform: scale(1.05);
         }
 
-        /* --- SCROLLABLE GRIDS FIX --- */
+        /* --- VERTICAL GRIDS --- */
         .days-grid, .year-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 20px;
             align-items: start;
-            /* Secret padding trick prevents top bounds from clipping cards */
-            padding-top: 10px; 
-            margin-top: -10px;
+            padding-top: 10px; margin-top: -10px; /* Prevents pop-up hovers from being clipped */
         }
 
         .day-panel {
@@ -185,7 +179,6 @@
             gap: 15px; transition: all 0.3s ease;
         }
         
-        /* Elevate cleanly without cutoff */
         .day-panel.current-day {
             border: 2px solid var(--accent); box-shadow: 0 10px 30px rgba(85, 110, 230, 0.15);
             transform: translateY(-3px);
@@ -232,61 +225,68 @@
         .month-card {
             background: var(--month-bg); border: 1px solid var(--border-color);
             border-radius: 16px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            transition: all 0.3s ease; scroll-margin-inline-start: 20px;
+            transition: all 0.3s ease; scroll-margin-top: 100px;
         }
         .month-header { text-align: center; font-weight: 700; color: var(--text-main); margin-bottom: 15px; font-size: 15px; }
         .days-of-week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
-        .days-grid-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; }
+        .days-grid-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
         
         /* 
-         * FIX FOR JANKY TEXT / HIGHLIGHTS 
-         * All days get a constant invisible border. Dimensions never change.
+         * FIX FOR JANKY HIGHLIGHTS & UNALIGNED TEXT
+         * Cell dimensions NEVER change. The background/border is a pseudo-element behind the text.
          */
         .day-cell {
             aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
             font-size: 12px; font-weight: 500; border-radius: 6px;
-            color: var(--text-main); cursor: default; transition: all 0.2s ease;
-            margin: 2px; box-sizing: border-box;
-            border: 1.5px solid transparent; 
-            position: relative; z-index: 1;
-        }
-        .day-cell.empty { background: transparent; pointer-events: none; border-color: transparent !important; }
-        .day-cell:not(.empty):not(.has-event):hover { background: var(--room-bg); }
-
-        .day-cell.has-event { 
-            background: var(--evt-bg); color: var(--evt-c); 
-            font-weight: 700; cursor: pointer; border-color: var(--evt-c); 
-        }
-        
-        .day-cell.has-event:hover { 
-            transform: scale(1.15); background: var(--evt-c); color: #fff; z-index: 10; 
-            border-radius: 6px !important; border-color: var(--evt-c) !important;
+            color: var(--text-main); cursor: default;
+            position: relative; z-index: 1; transition: color 0.2s ease;
         }
 
-        /* 
-         * Seamless Pill Connections (Adjusts margin visually without shifting layout box mathematically)
-         */
-        .day-cell.connected-right { 
-            margin-right: 0; padding-right: 2px; 
-            border-right-color: transparent !important; 
-            border-top-right-radius: 0; border-bottom-right-radius: 0; 
-        }
-        .day-cell.connected-left { 
-            margin-left: 0; padding-left: 2px; 
-            border-left-color: transparent !important; 
-            border-top-left-radius: 0; border-bottom-left-radius: 0; 
-        }
-        .day-cell.connected-left.connected-right {
-            margin: 0; padding: 0 2px;
-            border-left-color: transparent !important; border-right-color: transparent !important;
-            border-radius: 0;
+        .day-cell::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 6px; border: 1.5px solid transparent;
+            z-index: -1; transition: all 0.2s ease;
         }
 
-        .day-cell.is-today { 
-            border-color: var(--active-green) !important; 
-            box-shadow: inset 0 0 0 1px var(--active-green), 0 0 10px var(--active-green-glow); 
-            color: var(--text-main); font-weight: 700;
+        .day-cell.empty { pointer-events: none; }
+        .day-cell:not(.empty):not(.has-event):hover::before { background: var(--room-bg); }
+
+        .day-cell.has-event {
+            color: var(--evt-c); font-weight: 700; cursor: pointer;
         }
+        .day-cell.has-event::before {
+            background: var(--evt-bg); border-color: var(--evt-c);
+        }
+
+        /* Seamless Pill Connections */
+        .day-cell.connected-right::before {
+            right: -4px; /* Extends exactly across the 4px grid gap */
+            border-right-color: transparent;
+            border-top-right-radius: 0; border-bottom-right-radius: 0;
+        }
+        .day-cell.connected-left::before {
+            border-left-color: transparent;
+            border-top-left-radius: 0; border-bottom-left-radius: 0;
+        }
+
+        /* Hover states pop above perfectly */
+        .day-cell.has-event:hover { color: #fff; z-index: 10; }
+        .day-cell.has-event:hover::before {
+            background: var(--evt-c); border-color: var(--evt-c) !important;
+            transform: scale(1.15); border-radius: 6px !important;
+            right: 0; /* Un-bridge gap on hover */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Current Day indicator */
+        .day-cell.is-today::before {
+            border-color: var(--active-green) !important;
+            box-shadow: inset 0 0 0 1px var(--active-green), 0 0 10px var(--active-green-glow);
+        }
+        .day-cell.is-today { color: var(--text-main); font-weight: 700; }
+        .day-cell.is-today.has-event { color: var(--evt-c); }
+        .day-cell.is-today.has-event:hover { color: #fff; }
 
         /* --- EVENTS LIST --- */
         .events-list-container { display: flex; flex-direction: column; gap: 20px; }
@@ -328,42 +328,16 @@
         .modal-event-date { font-size: 12px; color: var(--text-muted); font-weight: 600; }
 
         /* ========================================= */
-        /* RESPONSIVE HORIZONTAL SCROLLING FOR MOBILE */
+        /* RESPONSIVE LAYOUT FOR MOBILE              */
         /* ========================================= */
         @media (max-width: 768px) {
             body { padding-top: 100px; padding-left: 15px; padding-right: 15px; }
             .floating-controls { right: 50%; transform: translateX(50%); width: max-content; }
-            .panel { padding: 25px 0; border-radius: 16px; } 
-            .panel-title { padding: 0 20px 15px 20px; }
-            .month-selector { padding: 5px 20px 15px 20px; }
-            .events-list-container { padding: 0 20px; }
+            .panel { padding: 25px 20px; } 
             
-            /* Enable fluid swipeable horizontal scrolling container */
+            /* Vertical stacking inherently happens due to grid-template-columns */
             .days-grid, .year-grid {
-                display: flex;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                padding: 15px 20px 25px 20px; /* Internal edge padding to clear boundaries */
-                margin-top: -15px; /* Offset the 15px top padding */
-                margin-left: 0; margin-right: 0;
-                scroll-padding-inline-start: 20px;
-                scroll-behavior: smooth;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: thin; 
-                scrollbar-color: var(--border-color) transparent;
-            }
-            
-            /* Native feeling scrollbar track */
-            .days-grid::-webkit-scrollbar, .year-grid::-webkit-scrollbar { height: 6px; }
-            .days-grid::-webkit-scrollbar-track, .year-grid::-webkit-scrollbar-track { background: transparent; }
-            .days-grid::-webkit-scrollbar-thumb, .year-grid::-webkit-scrollbar-thumb { background-color: var(--border-color); border-radius: 10px; }
-            
-            .day-panel, .month-card {
-                flex: 0 0 85vw; /* Each card takes up 85% of screen width */
-                scroll-snap-align: start; /* Snaps cleanly to the left edge with padding */
-                scroll-margin-inline-start: 20px;
-                max-width: 320px; /* Don't stretch too long on larger phones */
+                grid-template-columns: 1fr;
             }
 
             .event-item { grid-template-columns: 1fr; gap: 5px; padding: 15px; }
@@ -625,7 +599,7 @@
     // -----------------------------------------
     const monthObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
                 document.querySelectorAll('.month-btn').forEach(btn => btn.classList.remove('active'));
                 const btn = document.getElementById('btn-' + entry.target.id);
                 if (btn) {
@@ -634,7 +608,7 @@
                 }
             }
         });
-    }, { root: document.getElementById('calendar-grid'), threshold: 0.5 });
+    }, { root: null, threshold: 0.3 }); // Root is viewport for vertical scrolling
 
 
     function renderYearCalendar() {
@@ -664,10 +638,7 @@
             
             btn.onclick = () => {
                 const targetCard = document.getElementById(cardId);
-                targetCard.parentNode.scrollTo({
-                    left: targetCard.offsetLeft - 20, 
-                    behavior: 'smooth'
-                });
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
             };
             selector.appendChild(btn);
 
@@ -732,7 +703,7 @@
                         yesterdayObj.setDate(yesterdayObj.getDate() - 1);
                         const ystStr = (new Date(yesterdayObj - tzOffset)).toISOString().split('T')[0];
 
-                        // Invisible connections to adjacent cells
+                        // Invisible connections via pseudo elements mapping across gaps
                         if (eventMap[tmrStr] && eventMap[tmrStr].length === 1 && eventMap[tmrStr][0] === evList[0]) {
                             if (currentCellDate.getDay() !== 6) dayCell.classList.add('connected-right');
                         }
@@ -892,11 +863,6 @@
                 badge.className = 'today-badge';
                 badge.textContent = 'Today';
                 header.appendChild(badge);
-            }
-            // Auto scroll to current day panel if mobile
-            const grid = document.getElementById('class-schedule-grid');
-            if (window.innerWidth <= 768) {
-                 grid.scrollTo({ left: currentPanel.offsetLeft - 20, behavior: 'smooth' });
             }
         }
     }
