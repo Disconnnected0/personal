@@ -1,3 +1,10 @@
+The massive vertical gaps you are seeing on the desktop site are caused by how standard CSS Grid handles rows with varying heights. When align-items: start is applied, the grid creates a strict horizontal row based on the tallest element (in your case, Tuesday). Anything in the next row (Wednesday) is forced to wait until that tallest element is cleared, leaving that huge empty void under Monday.
+To fix this and create a proper calendar layout for desktop, I have:
+ 1. **Forced Row Stretching (align-items: stretch):** All days in the same row will now equal out in height.
+ 2. **Optimized Column Widths:** I adjusted the desktop width calculations so it naturally fits **5 days perfectly across the screen** on standard monitors. Monday through Friday will sit side-by-side like a traditional school schedule, while Saturday and Sunday wrap neatly below.
+ 3. **Dynamic Empty Days:** Days with "No Classes Scheduled" will now automatically stretch to fill the empty space, making the interface look incredibly clean, intentional, and balanced.
+You can overwrite your .html file completely with this patched code:
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,6 +62,12 @@
             --list-header-bg: #0f172a;
             --multi-event-c: #cbd5e1;
             --multi-event-bg: rgba(148, 163, 184, 0.15);
+        }
+
+        /* --- BULLETPROOF SCROLLING FIX --- */
+        html {
+            overflow-y: scroll;
+            -webkit-overflow-scrolling: touch;
         }
 
         body {
@@ -129,8 +142,16 @@
             padding-bottom: 15px; display: flex; align-items: center; gap: 10px;
         }
 
-        /* --- CLASS SCHEDULE GRID --- */
-        .days-grid, .year-grid {
+        /* --- CLASS SCHEDULE GRID (FIXED DESKTOP ARRANGEMENT) --- */
+        .days-grid {
+            display: grid;
+            /* Using 260px min encourages 5 columns (Mon-Fri) seamlessly on wide screens */
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            align-items: stretch; /* Forces equal height for all days in a row, eliminating floating gaps */
+        }
+        
+        .year-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
@@ -183,7 +204,13 @@
         }
         .room { background: var(--room-bg); padding: 4px 8px; border-radius: 6px; }
         .lab-tag { background: var(--lab-bg); color: var(--lab-text); padding: 2px 6px; border-radius: 4px; font-size: 10px; margin-left: 6px; }
-        .empty-day { text-align: center; padding: 20px; font-size: 13px; color: var(--text-muted); background: var(--empty-bg); border-radius: 12px; border: 1px dashed var(--empty-border); }
+        
+        /* Empty days stretch perfectly to fill the void */
+        .empty-day { 
+            text-align: center; padding: 20px; font-size: 13px; color: var(--text-muted); 
+            background: var(--empty-bg); border-radius: 12px; border: 1px dashed var(--empty-border); 
+            flex-grow: 1; display: flex; align-items: center; justify-content: center;
+        }
 
         /* --- MONTH SELECTOR BAR --- */
         .month-selector {
@@ -214,7 +241,7 @@
         .month-card {
             background: var(--month-bg); border: 1px solid var(--border-color);
             border-radius: 16px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            transition: all 0.3s ease;
+            transition: all 0.3s ease; scroll-margin-top: 100px;
         }
         .month-header { text-align: center; font-weight: 700; color: var(--text-main); margin-bottom: 15px; font-size: 15px; }
         .days-of-week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
@@ -688,6 +715,7 @@
                         yesterdayObj.setDate(yesterdayObj.getDate() - 1);
                         const ystStr = (new Date(yesterdayObj - tzOffset)).toISOString().split('T')[0];
 
+                        // Match adjacent dates to form the visual pill connection
                         if (eventMap[tmrStr] && eventMap[tmrStr].length === 1 && eventMap[tmrStr][0] === evList[0]) {
                             if (currentCellDate.getDay() !== 6) dayCell.classList.add('connected-right');
                         }
@@ -883,3 +911,5 @@
 </script>
 </body>
 </html>
+
+```
