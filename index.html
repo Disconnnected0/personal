@@ -432,4 +432,475 @@
                 <div class="class-card">
                     <div class="time">10:30 AM - 1:30 PM</div>
                     <div class="code">Calculus 1</div>
-                    <div class="subj
+                    <div class="subject">EMATH113B</div>
+                    <div class="details"><span>3 Units</span><span class="room">IL301a</span></div>
+                </div>
+                <div class="class-card">
+                    <div class="time">2:00 PM - 5:00 PM</div>
+                    <div class="code">Engineering Data Analysis</div>
+                    <div class="subject">EMATH113A</div>
+                    <div class="details"><span>3 Units</span><span class="room">IL301a</span></div>
+                </div>
+            </div>
+
+            <div class="day-panel" id="day-6">
+                <div class="day-header">Saturday</div>
+                <div class="empty-day">No Classes Scheduled</div>
+            </div>
+            
+            <div class="day-panel" id="day-0">
+                <div class="day-header">Sunday</div>
+                <div class="empty-day">No Classes Scheduled</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- UNIVERSITY CALENDAR PANEL -->
+    <div class="panel">
+        <h1 class="panel-title" style="margin-bottom: 5px;">University Calendar AY 2026 - 2027</h1>
+        
+        <!-- Interactive Month Selection Bar -->
+        <div class="month-selector" id="month-selector">
+            <!-- Populated via JS -->
+        </div>
+
+        <div id="calendar-grid" class="year-grid">
+            <!-- JavaScript populates month cards here -->
+        </div>
+    </div>
+
+    <!-- EVENTS LIST PANEL -->
+    <div class="panel">
+        <h1 class="panel-title">Calendar of Events</h1>
+        <div class="events-list-container" id="events-list">
+            <!-- JavaScript populates events here -->
+        </div>
+    </div>
+
+</div>
+
+<!-- Interactive Modal for Calendar Events -->
+<div class="modal-overlay" id="event-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span id="modal-date-title">Date</span>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body" id="modal-body-content">
+            <!-- Events populated here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // -----------------------------------------
+    // VIBRANT COLOR PALETTE FOR DISTINCT EVENTS
+    // -----------------------------------------
+    const colorPalette = [
+        { c: '#e11d48', bg: 'rgba(225, 29, 72, 0.15)' },    // Rose
+        { c: '#d97706', bg: 'rgba(217, 119, 6, 0.15)' },    // Amber
+        { c: '#059669', bg: 'rgba(5, 150, 105, 0.15)' },    // Emerald
+        { c: '#2563eb', bg: 'rgba(37, 99, 235, 0.15)' },    // Blue
+        { c: '#7c3aed', bg: 'rgba(124, 58, 237, 0.15)' },   // Violet
+        { c: '#c026d3', bg: 'rgba(192, 38, 211, 0.15)' },   // Fuchsia
+        { c: '#0891b2', bg: 'rgba(8, 145, 178, 0.15)' },    // Cyan
+        { c: '#ea580c', bg: 'rgba(234, 88, 12, 0.15)' },    // Orange
+        { c: '#4f46e5', bg: 'rgba(79, 70, 229, 0.15)' },    // Indigo
+        { c: '#65a30d', bg: 'rgba(101, 163, 13, 0.15)' }    // Lime
+    ];
+
+    // Event Data extracted from source
+    const rawEventsData = [
+        { term: "First Semester", dates: "April 30, 2025", desc: "Submission of Class Schedule for 1st sem. AY 2026-2027" },
+        { term: "First Semester", dates: "November 13, 2025 to March 13, 2026", desc: "QCU College Admission Test Application" },
+        { term: "First Semester", dates: "July 6 - Aug 7, 2026", desc: "Enrollment Period", range: ["2026-07-06", "2026-08-07"] },
+        { term: "First Semester", dates: "August 10, 2026", desc: "Start of Classes", specificDates: ["2026-08-10"] },
+        { term: "First Semester", dates: "August 17-28, 2026", desc: "Adjustment of Schedule", range: ["2026-08-17", "2026-08-28"] },
+        { term: "First Semester", dates: "August 19, 2026", desc: "Quezon Day", specificDates: ["2026-08-19"] },
+        { term: "First Semester", dates: "August 21, 2026", desc: "Ninoy Aquino Day", specificDates: ["2026-08-21"] },
+        { term: "First Semester", dates: "August 31, 2026", desc: "National Heroes' Day", specificDates: ["2026-08-31"] },
+        { term: "First Semester", dates: "September 18, 2026", desc: "Last Day of Dropping of Subjects", specificDates: ["2026-09-18"] },
+        { term: "First Semester", dates: "September 30, 2026", desc: "Submission of Class Schedule for 2nd sem", specificDates: ["2026-09-30"] },
+        { term: "First Semester", dates: "October 5-10, 2026", desc: "Midterm Examination", range: ["2026-10-05", "2026-10-10"] },
+        { term: "First Semester", dates: "October 14, 15 & 16, 2026", desc: "Submission of Midterm Grades", specificDates: ["2026-10-14", "2026-10-15", "2026-10-16"] },
+        { term: "First Semester", dates: "November 1, 2026", desc: "All Saints' Day", specificDates: ["2026-11-01"] },
+        { term: "First Semester", dates: "November 2, 2026", desc: "All Souls' Day", specificDates: ["2026-11-02"] },
+        { term: "First Semester", dates: "November 30, 2026", desc: "Bonifacio Day", specificDates: ["2026-11-30"] },
+        { term: "First Semester", dates: "December 1, 7, 9, 10, 11 & 12, 2026", desc: "Final Examination", specificDates: ["2026-12-01", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"] },
+        { term: "First Semester", dates: "December 8, 2026", desc: "Feast of the Immaculate Conception of Mary", specificDates: ["2026-12-08"] },
+        { term: "First Semester", dates: "December 14, 2026", desc: "Start of Christmas Break for students", specificDates: ["2026-12-14"] },
+        { term: "First Semester", dates: "December 16, 17 & 18, 2026", desc: "Submission of Final Grades", specificDates: ["2026-12-16", "2026-12-17", "2026-12-18"] },
+        { term: "First Semester", dates: "December 28, 2026", desc: "Release of Grade Slips", specificDates: ["2026-12-28"] },
+        
+        { term: "Second Semester", dates: "January 4-8, 2027", desc: "Enrollment Period", range: ["2027-01-04", "2027-01-08"] },
+        { term: "Second Semester", dates: "January 11, 2027", desc: "Start of Classes", specificDates: ["2027-01-11"] },
+        { term: "Second Semester", dates: "January 18-29, 2027", desc: "Adjustment of Schedule", range: ["2027-01-18", "2027-01-29"] },
+        { term: "Second Semester", dates: "February 6, 2027", desc: "Chinese New Year", specificDates: ["2027-02-06"] },
+        { term: "Second Semester", dates: "February 8, 2027", desc: "Ramadan Start (Tentative Date)", specificDates: ["2027-02-08"] },
+        { term: "Second Semester", dates: "February 19, 2027", desc: "Last Day of Dropping of Subjects", specificDates: ["2027-02-19"] },
+        { term: "Second Semester", dates: "February 25, 2027", desc: "People Power Day", specificDates: ["2027-02-25"] },
+        { term: "Second Semester", dates: "March 1-5, 2027", desc: "QCU Foundation Day", range: ["2027-03-01", "2027-03-05"] },
+        { term: "Second Semester", dates: "March 10, 2027", desc: "Eidul-Fitar (Tentative Date)", specificDates: ["2027-03-10"] },
+        { term: "Second Semester", dates: "March 11, 12, 13, 15, 16 & 17, 2027", desc: "Midterm Examination", specificDates: ["2027-03-11", "2027-03-12", "2027-03-13", "2027-03-15", "2027-03-16", "2027-03-17"] },
+        { term: "Second Semester", dates: "March 25, 26 & 27, 2027", desc: "Holy Week", specificDates: ["2027-03-25", "2027-03-26", "2027-03-27"] },
+        { term: "Second Semester", dates: "March 29, 30 & 31, 2027", desc: "Submission of Midterm Grade", specificDates: ["2027-03-29", "2027-03-30", "2027-03-31"] },
+        { term: "Second Semester", dates: "April 9, 2027", desc: "Araw ng Kagitingan", specificDates: ["2027-04-09"] },
+        { term: "Second Semester", dates: "April 24, 26, 27, 28, 29 & 30, 2027", desc: "Final Examination (Graduating)", specificDates: ["2027-04-24", "2027-04-26", "2027-04-27", "2027-04-28", "2027-04-29", "2027-04-30"] },
+        { term: "Second Semester", dates: "May 1, 2027", desc: "Labor Day", specificDates: ["2027-05-01"] },
+        { term: "Second Semester", dates: "May 6 & 7, 2027", desc: "Submission of Final Grade (Graduating)", specificDates: ["2027-05-06", "2027-05-07"] },
+        { term: "Second Semester", dates: "May 10, 11, 12, 13, 14 & 15, 2027", desc: "Final Examination (Non-Graduating)", specificDates: ["2027-05-10", "2027-05-11", "2027-05-12", "2027-05-13", "2027-05-14", "2027-05-15"] },
+        { term: "Second Semester", dates: "May 19, 20 & 21, 2027", desc: "Submission Final Grade (Non-Graduating)", specificDates: ["2027-05-19", "2027-05-20", "2027-05-21"] },
+        { term: "Second Semester", dates: "May 20, 2027", desc: "Academic Council Deliberation", specificDates: ["2027-05-20"] },
+        { term: "Second Semester", dates: "May 31, 2027", desc: "Release of Grade Slips", specificDates: ["2027-05-31"] },
+        { term: "Second Semester", dates: "June 3 / 4, 2027", desc: "BOR Meeting (Tentative)", specificDates: ["2027-06-03", "2027-06-04"] },
+        { term: "Second Semester", dates: "June 9, 2027", desc: "Graduation Day (Tentative)", specificDates: ["2027-06-09"] },
+
+        { term: "Summer", dates: "June 3, 2027", desc: "Enrollment", specificDates: ["2027-06-03"] },
+        { term: "Summer", dates: "June 7, 2027", desc: "Classes Start", specificDates: ["2027-06-07"] },
+        { term: "Summer", dates: "June 15, 2027", desc: "Last Day of Dropping of Subjects", specificDates: ["2027-06-15"] },
+        { term: "Summer", dates: "June 28, 2027", desc: "Mid-term Examination", specificDates: ["2027-06-28"] },
+        { term: "Summer", dates: "July 1, 2027", desc: "Submission of Mid-term Grades", specificDates: ["2027-07-01"] },
+        { term: "Summer", dates: "July 16, 2027", desc: "Final Examination", specificDates: ["2027-07-16"] },
+        { term: "Summer", dates: "July 20, 2027", desc: "Submission of Final Grades", specificDates: ["2027-07-20"] }
+    ];
+
+    const eventMap = {};
+    let colorCounter = 0;
+
+    rawEventsData.forEach(item => {
+        item.color = colorPalette[colorCounter % colorPalette.length];
+        colorCounter++;
+
+        function addDateEvent(dateStr, obj) {
+            if (!eventMap[dateStr]) eventMap[dateStr] = [];
+            eventMap[dateStr].push(obj);
+        }
+
+        if (item.specificDates) {
+            item.specificDates.forEach(date => addDateEvent(date, item));
+        }
+        if (item.range) {
+            let currDate = new Date(item.range[0]);
+            let endDate = new Date(item.range[1]);
+            while (currDate <= endDate) {
+                let dStr = currDate.toISOString().split('T')[0];
+                addDateEvent(dStr, item);
+                currDate.setDate(currDate.getDate() + 1);
+            }
+        }
+    });
+
+    // -----------------------------------------
+    // Render Yearly Calendar & SCROLL FIX
+    // -----------------------------------------
+    
+    // Observer triggers as you scroll down the page vertically
+    const monthObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.month-btn').forEach(btn => btn.classList.remove('active'));
+                const btn = document.getElementById('btn-' + entry.target.id);
+                if (btn) {
+                    btn.classList.add('active');
+                    // SAFE SCROLL FIX: Explicitly scroll only the X-axis of the top bar container.
+                    // This mathematically prevents the browser from snapping the vertical Y-axis.
+                    const selector = document.getElementById('month-selector');
+                    const scrollPos = btn.offsetLeft - (selector.offsetWidth / 2) + (btn.offsetWidth / 2);
+                    selector.scrollTo({ left: scrollPos, behavior: 'smooth' });
+                }
+            }
+        });
+    }, { root: null, rootMargin: "-150px 0px -50% 0px" }); // Triggers smoothly when card hits top half of screen
+
+
+    function renderYearCalendar() {
+        const grid = document.getElementById('calendar-grid');
+        const selector = document.getElementById('month-selector');
+        
+        const monthsToRender = [
+            { y: 2026, m: 6 }, { y: 2026, m: 7 }, { y: 2026, m: 8 }, { y: 2026, m: 9 }, { y: 2026, m: 10 }, { y: 2026, m: 11 },
+            { y: 2027, m: 0 }, { y: 2027, m: 1 }, { y: 2027, m: 2 }, { y: 2027, m: 3 }, { y: 2027, m: 4 }, { y: 2027, m: 5 }, { y: 2027, m: 6 }
+        ];
+
+        const todayDateStr = new Date().toISOString().split('T')[0];
+
+        monthsToRender.forEach((info, index) => {
+            const date = new Date(info.y, info.m, 1);
+            const monthName = date.toLocaleString('default', { month: 'long', year: 'numeric' });
+            const shortMonthName = date.toLocaleString('default', { month: 'short' }) + ' ' + String(info.y).slice(-2);
+            
+            const cardId = `month-card-${index}`;
+
+            // Build Navigation Button
+            const btn = document.createElement('button');
+            btn.className = 'month-btn';
+            btn.id = `btn-${cardId}`;
+            btn.textContent = shortMonthName;
+            if (index === 0) btn.classList.add('active'); 
+            
+            btn.onclick = () => {
+                const targetCard = document.getElementById(cardId);
+                // Safe smooth vertical scrolling triggered by button click
+                const yOffset = targetCard.getBoundingClientRect().top + window.scrollY - 100; // Account for fixed floating headers
+                window.scrollTo({ top: yOffset, behavior: 'smooth' });
+            };
+            selector.appendChild(btn);
+
+            // Build Month Card
+            const monthCard = document.createElement('div');
+            monthCard.className = 'month-card';
+            monthCard.id = cardId;
+            
+            const header = document.createElement('div');
+            header.className = 'month-header';
+            header.textContent = monthName;
+            monthCard.appendChild(header);
+
+            const dowStr = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+            const dowContainer = document.createElement('div');
+            dowContainer.className = 'days-of-week';
+            dowStr.forEach(d => {
+                const el = document.createElement('div');
+                el.textContent = d;
+                dowContainer.appendChild(el);
+            });
+            monthCard.appendChild(dowContainer);
+
+            const daysContainer = document.createElement('div');
+            daysContainer.className = 'days-grid-month';
+
+            const firstDay = date.getDay();
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'day-cell empty';
+                daysContainer.appendChild(empty);
+            }
+
+            const daysInMonth = new Date(info.y, info.m + 1, 0).getDate();
+            
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'day-cell';
+                dayCell.textContent = i;
+                
+                const currentCellDate = new Date(info.y, info.m, i);
+                const tzOffset = currentCellDate.getTimezoneOffset() * 60000; 
+                const cellDateStr = (new Date(currentCellDate - tzOffset)).toISOString().split('T')[0];
+
+                if (cellDateStr === todayDateStr) {
+                    dayCell.classList.add('is-today');
+                }
+
+                if (eventMap[cellDateStr]) {
+                    dayCell.classList.add('has-event');
+                    const evList = eventMap[cellDateStr];
+                    
+                    if (evList.length === 1) {
+                        dayCell.style.setProperty('--evt-c', evList[0].color.c);
+                        dayCell.style.setProperty('--evt-bg', evList[0].color.bg);
+                        
+                        const tomorrowObj = new Date(currentCellDate);
+                        tomorrowObj.setDate(tomorrowObj.getDate() + 1);
+                        const tmrStr = (new Date(tomorrowObj - tzOffset)).toISOString().split('T')[0];
+                        
+                        const yesterdayObj = new Date(currentCellDate);
+                        yesterdayObj.setDate(yesterdayObj.getDate() - 1);
+                        const ystStr = (new Date(yesterdayObj - tzOffset)).toISOString().split('T')[0];
+
+                        // Match adjacent dates to form the visual pill connection
+                        if (eventMap[tmrStr] && eventMap[tmrStr].length === 1 && eventMap[tmrStr][0] === evList[0]) {
+                            if (currentCellDate.getDay() !== 6) dayCell.classList.add('connected-right');
+                        }
+                        if (eventMap[ystStr] && eventMap[ystStr].length === 1 && eventMap[ystStr][0] === evList[0]) {
+                            if (currentCellDate.getDay() !== 0) dayCell.classList.add('connected-left');
+                        }
+                    } else {
+                        dayCell.style.setProperty('--evt-c', 'var(--multi-event-c)');
+                        dayCell.style.setProperty('--evt-bg', 'var(--multi-event-bg)');
+                    }
+
+                    dayCell.onclick = () => openModal(cellDateStr, evList);
+                }
+                daysContainer.appendChild(dayCell);
+            }
+            monthCard.appendChild(daysContainer);
+            grid.appendChild(monthCard);
+
+            // Observe the card for scroll tracking
+            monthObserver.observe(monthCard);
+        });
+    }
+
+    // -----------------------------------------
+    // Render Event List Below
+    // -----------------------------------------
+    function renderEventList() {
+        const listContainer = document.getElementById('events-list');
+        const grouped = { "First Semester": [], "Second Semester": [], "Summer": [] };
+
+        rawEventsData.forEach(ev => { if(grouped[ev.term]) grouped[ev.term].push(ev); });
+
+        Object.keys(grouped).forEach(term => {
+            const catDiv = document.createElement('div');
+            catDiv.className = 'event-category';
+            
+            const title = document.createElement('div');
+            title.className = 'category-title';
+            title.textContent = term;
+            catDiv.appendChild(title);
+
+            grouped[term].forEach(ev => {
+                const row = document.createElement('div');
+                row.className = 'event-item';
+                
+                const dText = document.createElement('div');
+                dText.className = 'event-date';
+                dText.textContent = ev.dates;
+                
+                const eText = document.createElement('div');
+                eText.className = 'event-desc';
+                
+                const colorDot = document.createElement('div');
+                colorDot.className = 'event-color-dot';
+                colorDot.style.backgroundColor = ev.color.c;
+                
+                const descSpan = document.createElement('span');
+                descSpan.textContent = ev.desc;
+
+                eText.appendChild(colorDot);
+                eText.appendChild(descSpan);
+                row.appendChild(dText);
+                row.appendChild(eText);
+                catDiv.appendChild(row);
+            });
+            listContainer.appendChild(catDiv);
+        });
+    }
+
+    // -----------------------------------------
+    // Modal Logic
+    // -----------------------------------------
+    function openModal(dateStr, eventsArr) {
+        const dateObj = new Date(dateStr);
+        const niceDate = dateObj.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        
+        document.getElementById('modal-date-title').textContent = niceDate;
+        
+        const body = document.getElementById('modal-body-content');
+        body.innerHTML = ''; 
+
+        eventsArr.forEach(ev => {
+            const block = document.createElement('div');
+            block.className = 'modal-event-block';
+            block.style.setProperty('--evt-c', ev.color.c);
+            
+            block.innerHTML = `
+                <div class="modal-event-title">${ev.desc}</div>
+                <div class="modal-event-date">Date Span: ${ev.dates}</div>
+            `;
+            body.appendChild(block);
+        });
+        
+        document.getElementById('event-modal').classList.add('active');
+    }
+
+    function closeModal() { document.getElementById('event-modal').classList.remove('active'); }
+    window.onclick = function(event) {
+        const modal = document.getElementById('event-modal');
+        if (event.target == modal) { closeModal(); }
+    }
+
+    // -----------------------------------------
+    // Class Highlight & Time Logic
+    // -----------------------------------------
+    function updateDateTimeAndClasses() {
+        const now = new Date();
+        const timeOptions = { hour: 'numeric', minute: '2-digit', hour12: true };
+        const dateOptions = { weekday: 'short', month: 'short', day: 'numeric' };
+        
+        document.getElementById('live-time').textContent = now.toLocaleTimeString('en-US', timeOptions);
+        document.getElementById('live-date').textContent = now.toLocaleDateString('en-US', dateOptions);
+
+        highlightCurrentClass(now);
+    }
+
+    function parseTimeTextToMinutes(timeStr) {
+        const [timeParts, modifier] = timeStr.trim().split(' ');
+        let [hours, minutes] = timeParts.split(':');
+        hours = parseInt(hours, 10);
+        minutes = parseInt(minutes, 10);
+        if (hours === 12 && modifier === 'AM') hours = 0;
+        if (hours !== 12 && modifier === 'PM') hours += 12;
+        return hours * 60 + minutes; 
+    }
+
+    function highlightCurrentClass(now) {
+        const today = now.getDay();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+        document.querySelectorAll('.class-card').forEach(card => card.classList.remove('active-class'));
+
+        const currentPanel = document.getElementById(`day-${today}`);
+        if (!currentPanel) return;
+
+        currentPanel.querySelectorAll('.class-card').forEach(card => {
+            const timeText = card.querySelector('.time').textContent;
+            if (timeText.includes(' - ')) {
+                const [startStr, endStr] = timeText.split(' - ');
+                const startMins = parseTimeTextToMinutes(startStr);
+                const endMins = parseTimeTextToMinutes(endStr);
+                if (currentMinutes >= startMins && currentMinutes <= endMins) {
+                    card.classList.add('active-class');
+                }
+            }
+        });
+    }
+
+    function highlightTodayPanel() {
+        const today = new Date().getDay(); 
+        const currentPanel = document.getElementById(`day-${today}`);
+        if (currentPanel) {
+            currentPanel.classList.add('current-day');
+            const header = currentPanel.querySelector('.day-header');
+            if (!header.querySelector('.today-badge')) {
+                const badge = document.createElement('span');
+                badge.className = 'today-badge';
+                badge.textContent = 'Today';
+                header.appendChild(badge);
+            }
+        }
+    }
+
+    // -----------------------------------------
+    // Initialization
+    // -----------------------------------------
+    renderYearCalendar();
+    renderEventList();
+    highlightTodayPanel();
+    updateDateTimeAndClasses();
+    setInterval(updateDateTimeAndClasses, 1000);
+
+    // Dark Mode Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        themeToggleBtn.textContent = '☀️';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            themeToggleBtn.textContent = '☀️';
+        } else {
+            localStorage.setItem('theme', 'light');
+            themeToggleBtn.textContent = '🌙';
+        }
+    });
+
+</script>
+</body>
+</html>
