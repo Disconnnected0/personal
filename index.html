@@ -30,6 +30,14 @@
             --list-header-bg: #f8fafc;
             --multi-event-c: #64748b;
             --multi-event-bg: rgba(100, 116, 139, 0.15);
+            
+            /* Semester Colors */
+            --sem1-color: #3b82f6; /* Blue */
+            --sem1-bg: rgba(59, 130, 246, 0.12);
+            --sem2-color: #10b981; /* Green */
+            --sem2-bg: rgba(16, 185, 129, 0.12);
+            --sem3-color: #f59e0b; /* Orange */
+            --sem3-bg: rgba(245, 158, 11, 0.12);
         }
 
         /* Dark Mode Variables */
@@ -55,9 +63,16 @@
             --list-header-bg: #0f172a;
             --multi-event-c: #cbd5e1;
             --multi-event-bg: rgba(148, 163, 184, 0.15);
+            
+            /* Semester Colors Dark */
+            --sem1-color: #60a5fa;
+            --sem1-bg: rgba(59, 130, 246, 0.2);
+            --sem2-color: #34d399;
+            --sem2-bg: rgba(16, 185, 129, 0.2);
+            --sem3-color: #fbbf24;
+            --sem3-bg: rgba(245, 158, 11, 0.2);
         }
 
-        /* --- BULLETPROOF SCROLLING FIX --- */
         html {
             overflow-y: scroll;
             -webkit-overflow-scrolling: touch;
@@ -77,32 +92,21 @@
 
         /* Floating Controls Container */
         .floating-controls {
-            position: fixed;
-            top: 20px;
-            right: 40px;
-            display: flex;
-            gap: 12px;
-            z-index: 1000;
+            position: fixed; top: 20px; right: 40px;
+            display: flex; gap: 12px; z-index: 1000;
         }
 
         .island-bubble {
-            background: var(--island-bg);
-            padding: 8px 16px;
-            border-radius: 30px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-            border: 1px solid var(--island-border);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
+            background: var(--island-bg); padding: 8px 16px;
+            border-radius: 30px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--island-border); backdrop-filter: blur(10px);
+            display: flex; align-items: center; gap: 10px; transition: all 0.3s ease;
         }
 
         #theme-toggle {
             background: none; border: none; color: var(--text-main);
             font-size: 16px; cursor: pointer; padding: 0 4px;
-            display: flex; align-items: center; justify-content: center;
-            transition: transform 0.2s ease;
+            display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease;
         }
         #theme-toggle:hover { transform: scale(1.1); }
 
@@ -120,13 +124,9 @@
         }
 
         .panel {
-            background: var(--panel-bg);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            border: 1px solid var(--island-border);
-            backdrop-filter: blur(10px);
-            transition: background 0.3s ease, border 0.3s ease;
+            background: var(--panel-bg); padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); border: 1px solid var(--island-border);
+            backdrop-filter: blur(10px); transition: background 0.3s ease, border 0.3s ease;
         }
 
         .panel-title {
@@ -135,20 +135,15 @@
             padding-bottom: 15px; display: flex; align-items: center; gap: 10px;
         }
 
-        /* --- CLASS SCHEDULE GRID (FIXED DESKTOP ARRANGEMENT) --- */
+        /* --- CLASS SCHEDULE GRID --- */
         .days-grid {
-            display: grid;
-            /* Using 260px min encourages 5 columns (Mon-Fri) seamlessly on wide screens */
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            align-items: stretch; /* Forces equal height for all days in a row, eliminating floating gaps */
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px; align-items: stretch;
         }
         
         .year-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            align-items: start;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; align-items: start;
         }
 
         .day-panel {
@@ -197,8 +192,6 @@
         }
         .room { background: var(--room-bg); padding: 4px 8px; border-radius: 6px; }
         .lab-tag { background: var(--lab-bg); color: var(--lab-text); padding: 2px 6px; border-radius: 4px; font-size: 10px; margin-left: 6px; }
-        
-        /* Empty days stretch perfectly to fill the void */
         .empty-day { 
             text-align: center; padding: 20px; font-size: 13px; color: var(--text-muted); 
             background: var(--empty-bg); border-radius: 12px; border: 1px dashed var(--empty-border); 
@@ -207,14 +200,8 @@
 
         /* --- MONTH SELECTOR BAR --- */
         .month-selector {
-            display: flex;
-            overflow-x: auto;
-            gap: 10px;
-            padding: 5px 0 15px 0;
-            margin-bottom: 15px;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; 
+            display: flex; overflow-x: auto; gap: 10px; padding: 5px 0 15px 0;
+            margin-bottom: 15px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; 
         }
         .month-selector::-webkit-scrollbar { display: none; }
         
@@ -230,31 +217,52 @@
             box-shadow: 0 4px 12px rgba(85, 110, 230, 0.3); transform: scale(1.05);
         }
 
-        /* --- YEARLY CALENDAR CARDS --- */
+        /* --- YEARLY CALENDAR CARDS & SEMESTER COLORS --- */
         .month-card {
             background: var(--month-bg); border: 1px solid var(--border-color);
             border-radius: 16px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
             transition: all 0.3s ease; scroll-margin-top: 100px;
         }
-        .month-header { text-align: center; font-weight: 700; color: var(--text-main); margin-bottom: 15px; font-size: 15px; }
+        
+        /* Highlight Animation for Picker */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(85, 110, 230, 0.5); border-color: var(--accent); transform: scale(1.02); }
+            50% { box-shadow: 0 0 0 12px rgba(85, 110, 230, 0); border-color: var(--accent); transform: scale(1.02); }
+            100% { box-shadow: 0 0 0 0 rgba(85, 110, 230, 0); border-color: var(--border-color); transform: scale(1); }
+        }
+        .pulse-highlight {
+            animation: pulseGlow 1.2s ease-out;
+            border-color: var(--accent) !important;
+        }
+
+        .month-header { 
+            text-align: center; font-weight: 700; color: var(--text-main); 
+            margin: -15px -15px 15px -15px; padding: 15px; 
+            border-radius: 15px 15px 0 0; font-size: 15px; 
+            border-bottom: 1px solid var(--border-color);
+            display: flex; flex-direction: column; gap: 4px;
+        }
+        
+        /* Semester Specific Backgrounds */
+        .sem1-header { background: var(--sem1-bg); color: var(--sem1-color); border-bottom-color: rgba(59,130,246,0.2); }
+        .sem2-header { background: var(--sem2-bg); color: var(--sem2-color); border-bottom-color: rgba(16,185,129,0.2); }
+        .sem3-header { background: var(--sem3-bg); color: var(--sem3-color); border-bottom-color: rgba(245,158,11,0.2); }
+        
+        .sem-subtitle { font-size: 11px; font-weight: 600; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px; }
+
         .days-of-week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
         .days-grid-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; }
         
-        /* Smooth Highlights */
         .day-cell {
             aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
             font-size: 13px; font-weight: 500; border-radius: 6px;
             color: var(--text-main); cursor: default;
-            position: relative; z-index: 1; transition: color 0.2s ease;
-            margin: 2px;
+            position: relative; z-index: 1; transition: color 0.2s ease; margin: 2px;
         }
-
         .day-cell::before {
-            content: ''; position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
             border-radius: 6px; border: 1.5px solid transparent;
-            z-index: -1; transition: all 0.2s ease;
-            box-sizing: border-box;
+            z-index: -1; transition: all 0.2s ease; box-sizing: border-box;
         }
 
         .day-cell.empty { pointer-events: none; }
@@ -263,12 +271,8 @@
         .day-cell.has-event { color: var(--evt-c); font-weight: 700; cursor: pointer; }
         .day-cell.has-event::before { background: var(--evt-bg); border-color: var(--evt-c); }
 
-        .day-cell.connected-right::before {
-            right: -4px; border-right-color: transparent; border-top-right-radius: 0; border-bottom-right-radius: 0;
-        }
-        .day-cell.connected-left::before {
-            left: -4px; border-left-color: transparent; border-top-left-radius: 0; border-bottom-left-radius: 0;
-        }
+        .day-cell.connected-right::before { right: -4px; border-right-color: transparent; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+        .day-cell.connected-left::before { left: -4px; border-left-color: transparent; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 
         .day-cell.has-event:hover { color: #fff; z-index: 10; }
         .day-cell.has-event:hover::before {
@@ -288,7 +292,7 @@
         /* --- EVENTS LIST --- */
         .events-list-container { display: flex; flex-direction: column; gap: 20px; }
         .event-category { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
-        .category-title { background: var(--list-header-bg); padding: 15px 20px; font-weight: 700; color: var(--accent); border-bottom: 1px solid var(--border-color); font-size: 16px; }
+        .category-title { background: var(--list-header-bg); padding: 15px 20px; font-weight: 700; color: var(--text-main); border-bottom: 1px solid var(--border-color); font-size: 16px; }
         .event-item { display: grid; grid-template-columns: 140px 1fr; gap: 15px; padding: 12px 20px; border-bottom: 1px solid var(--border-color); font-size: 13px; align-items: center; }
         .event-item:last-child { border-bottom: none; }
         .event-date { font-weight: 600; color: var(--text-muted); }
@@ -332,11 +336,7 @@
             .floating-controls { right: auto; left: 50%; transform: translateX(-50%); width: max-content; top: 15px; }
             .panel { padding: 25px 15px; }
             .panel-title { font-size: 20px; }
-            
-            .days-grid, .year-grid { 
-                grid-template-columns: 1fr; /* Pure vertical stacking */
-            }
-
+            .days-grid, .year-grid { grid-template-columns: 1fr; }
             .event-item { grid-template-columns: 1fr; gap: 5px; padding: 15px; }
         }
     </style>
@@ -358,7 +358,7 @@
     
     <!-- CLASS SCHEDULE PANEL -->
     <div class="panel">
-        <h1 class="panel-title">ECE-1D Class Schedule</h1>
+        <h1 class="panel-title">ECE-1D Class Schedule (1st Semester)</h1>
         <div class="days-grid" id="class-schedule-grid">
             
             <div class="day-panel" id="day-1">
@@ -595,7 +595,6 @@
     // Render Yearly Calendar & SCROLL FIX
     // -----------------------------------------
     
-    // Observer triggers as you scroll down the page vertically
     const monthObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -603,24 +602,26 @@
                 const btn = document.getElementById('btn-' + entry.target.id);
                 if (btn) {
                     btn.classList.add('active');
-                    // SAFE SCROLL FIX: Explicitly scroll only the X-axis of the top bar container.
-                    // This mathematically prevents the browser from snapping the vertical Y-axis.
                     const selector = document.getElementById('month-selector');
                     const scrollPos = btn.offsetLeft - (selector.offsetWidth / 2) + (btn.offsetWidth / 2);
                     selector.scrollTo({ left: scrollPos, behavior: 'smooth' });
                 }
             }
         });
-    }, { root: null, rootMargin: "-150px 0px -50% 0px" }); // Triggers smoothly when card hits top half of screen
+    }, { root: null, rootMargin: "-150px 0px -50% 0px" });
 
 
     function renderYearCalendar() {
         const grid = document.getElementById('calendar-grid');
         const selector = document.getElementById('month-selector');
         
+        // Define months along with their respective semesters for coloring
         const monthsToRender = [
-            { y: 2026, m: 6 }, { y: 2026, m: 7 }, { y: 2026, m: 8 }, { y: 2026, m: 9 }, { y: 2026, m: 10 }, { y: 2026, m: 11 },
-            { y: 2027, m: 0 }, { y: 2027, m: 1 }, { y: 2027, m: 2 }, { y: 2027, m: 3 }, { y: 2027, m: 4 }, { y: 2027, m: 5 }, { y: 2027, m: 6 }
+            { y: 2026, m: 6, sem: 'sem1', sName: '1st Semester' }, { y: 2026, m: 7, sem: 'sem1', sName: '1st Semester' }, { y: 2026, m: 8, sem: 'sem1', sName: '1st Semester' }, 
+            { y: 2026, m: 9, sem: 'sem1', sName: '1st Semester' }, { y: 2026, m: 10, sem: 'sem1', sName: '1st Semester' }, { y: 2026, m: 11, sem: 'sem1', sName: '1st Semester' },
+            { y: 2027, m: 0, sem: 'sem2', sName: '2nd Semester' }, { y: 2027, m: 1, sem: 'sem2', sName: '2nd Semester' }, { y: 2027, m: 2, sem: 'sem2', sName: '2nd Semester' }, 
+            { y: 2027, m: 3, sem: 'sem2', sName: '2nd Semester' }, { y: 2027, m: 4, sem: 'sem2', sName: '2nd Semester' }, 
+            { y: 2027, m: 5, sem: 'sem3', sName: 'Summer' }, { y: 2027, m: 6, sem: 'sem3', sName: 'Summer' }
         ];
 
         const todayDateStr = new Date().toISOString().split('T')[0];
@@ -641,9 +642,13 @@
             
             btn.onclick = () => {
                 const targetCard = document.getElementById(cardId);
-                // Safe smooth vertical scrolling triggered by button click
-                const yOffset = targetCard.getBoundingClientRect().top + window.scrollY - 100; // Account for fixed floating headers
+                const yOffset = targetCard.getBoundingClientRect().top + window.scrollY - 100;
                 window.scrollTo({ top: yOffset, behavior: 'smooth' });
+
+                // Trigger Highlight Animation
+                targetCard.classList.remove('pulse-highlight');
+                void targetCard.offsetWidth; // Force DOM reflow to restart animation
+                targetCard.classList.add('pulse-highlight');
             };
             selector.appendChild(btn);
 
@@ -653,8 +658,11 @@
             monthCard.id = cardId;
             
             const header = document.createElement('div');
-            header.className = 'month-header';
-            header.textContent = monthName;
+            header.className = `month-header ${info.sem}-header`; // Add semester class
+            header.innerHTML = `
+                <div>${monthName}</div>
+                <div class="sem-subtitle">${info.sName}</div>
+            `;
             monthCard.appendChild(header);
 
             const dowStr = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -708,7 +716,6 @@
                         yesterdayObj.setDate(yesterdayObj.getDate() - 1);
                         const ystStr = (new Date(yesterdayObj - tzOffset)).toISOString().split('T')[0];
 
-                        // Match adjacent dates to form the visual pill connection
                         if (eventMap[tmrStr] && eventMap[tmrStr].length === 1 && eventMap[tmrStr][0] === evList[0]) {
                             if (currentCellDate.getDay() !== 6) dayCell.classList.add('connected-right');
                         }
@@ -745,8 +752,14 @@
             const catDiv = document.createElement('div');
             catDiv.className = 'event-category';
             
+            // Assign corresponding semester color class
+            let semClass = '';
+            if (term === 'First Semester') semClass = 'sem1-header';
+            if (term === 'Second Semester') semClass = 'sem2-header';
+            if (term === 'Summer') semClass = 'sem3-header';
+
             const title = document.createElement('div');
-            title.className = 'category-title';
+            title.className = `category-title ${semClass}`;
             title.textContent = term;
             catDiv.appendChild(title);
 
